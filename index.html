@@ -75,6 +75,14 @@
         <ol id="lista-dias"></ol>
       </section>
     </div>
+
+    <details id="avisos" class="tarjeta" hidden>
+      <summary>Avisos de lluvia</summary>
+      <p>Los avisos se envían desde GitHub, que no puede ver tus favoritas. Cópialas y pégalas en el secreto <strong>FAVORITAS</strong> del repositorio. Hazlo de nuevo cada vez que las cambies.</p>
+      <button type="button" id="copiar-favoritas">Copiar favoritas</button>
+      <p id="copia-estado" role="status"></p>
+      <textarea id="copia-texto" readonly rows="4" aria-label="Favoritas para copiar" hidden></textarea>
+    </details>
   </main>
 
   <footer class="suave">Datos de <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)</footer>
