@@ -1,0 +1,24 @@
+name: Avisos de lluvia
+
+on:
+  schedule:
+    # Cada media hora en horas de día (en UTC; cubre el horario de verano y el de invierno).
+    - cron: '7,37 4-22 * * *'
+  workflow_dispatch: # botón «Run workflow»: envía además un aviso de prueba
+
+permissions:
+  contents: read
+
+concurrency: avisos
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node avisos/avisar.mjs
+        env:
+          FAVORITAS: ${{ secrets.FAVORITAS }}
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          PRUEBA: ${{ github.event_name == 'workflow_dispatch' }}

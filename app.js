@@ -263,6 +263,9 @@ function alternarFavorita() {
 
 function pintarFavoritas() {
   $('favoritas').hidden = !favoritas.length;
+  $('avisos').hidden = !favoritas.length;
+  $('copia-estado').textContent = '';
+  $('copia-texto').hidden = true;
   $('lista-favoritas').replaceChildren(...favoritas.map((lugar) => {
     const boton = crear('button', '', lugar.nombre);
     boton.type = 'button';
@@ -281,6 +284,20 @@ function pintarFavoritas() {
   $('favorita').textContent = guardada ? '★' : '☆';
   $('favorita').setAttribute('aria-pressed', guardada);
   $('favorita').title = guardada ? 'Quitar de favoritas' : 'Guardar en favoritas';
+}
+
+// Los avisos los envía GitHub (carpeta avisos/), que no ve este navegador.
+async function copiarFavoritas() {
+  const texto = JSON.stringify(favoritas.map(({ id, nombre, latitud, longitud }) => ({ id, nombre, latitud, longitud })));
+  try {
+    await navigator.clipboard.writeText(texto);
+    $('copia-estado').textContent = 'Copiadas. Ya puedes pegarlas en GitHub.';
+  } catch {
+    $('copia-estado').textContent = 'No se han podido copiar automáticamente. Selecciona este texto y cópialo:';
+    $('copia-texto').value = texto;
+    $('copia-texto').hidden = false;
+    $('copia-texto').select();
+  }
 }
 
 /* ---------- Tiempo ---------- */
@@ -403,6 +420,7 @@ $('formulario').addEventListener('submit', (evento) => {
 });
 
 $('favorita').addEventListener('click', alternarFavorita);
+$('copiar-favoritas').addEventListener('click', copiarFavoritas);
 
 document.addEventListener('visibilitychange', () => {
   const libre = $('mensaje').hidden && !$('tiempo').hidden;

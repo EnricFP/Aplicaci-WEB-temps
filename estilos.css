@@ -150,6 +150,21 @@ label { display: block; margin-bottom: .25rem; font-weight: 600; }
 .dia .suave { font-size: .875rem; }
 .maxima { font-weight: 600; }
 
+summary { min-height: 1.5rem; font-weight: 600; cursor: pointer; }
+#avisos > :not(summary) { margin-top: .75rem; }
+#avisos button { background: var(--fondo); }
+#copia-estado:empty { display: none; }
+#copia-texto {
+  display: block;
+  width: 100%;
+  padding: .5rem;
+  border: 1px solid var(--borde);
+  border-radius: .625rem;
+  background: var(--fondo);
+  color: inherit;
+  font: 1rem/1.4 ui-monospace, monospace;
+}
+
 @media (min-width: 34rem) {
   .detalles { grid-template-columns: repeat(4, auto); }
 }
