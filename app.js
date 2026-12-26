@@ -232,13 +232,15 @@ async function cargarTiempo(lugar) {
       longitude: lugar.longitud,
       current: 'temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day',
       hourly: 'temperature_2m,weather_code,precipitation_probability,is_day',
-      forecast_days: 2,
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+      forecast_days: 7,
       wind_speed_unit: 'kmh',
       timezone: 'auto',
     });
     if (!datos) return;
     pintarActual(lugar, datos);
     pintarHoras(datos);
+    pintarDias(datos.daily);
     ocultarMensaje();
     $('tiempo').hidden = false;
   } catch (error) {
@@ -292,6 +294,24 @@ function pintarHoras(datos) {
   }
   $('lista-horas').replaceChildren(...elementos);
   $('lista-horas').scrollLeft = 0;
+}
+
+const formatoDia = new Intl.DateTimeFormat('es', { weekday: 'long', timeZone: 'UTC' });
+const formatoFecha = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+function pintarDias(dias) {
+  $('lista-dias').replaceChildren(...dias.time.map((dia, i) => {
+    const fecha = new Date(`${dia}T00:00Z`);
+    return crear('li', '',
+      crear('span', 'dia',
+        crear('span', 'nombre', i === 0 ? 'Hoy' : formatoDia.format(fecha)),
+        crear('span', 'suave', formatoFecha.format(fecha))),
+      crearIcono(estadoCielo(dias.weather_code[i])),
+      crearLluvia(dias.precipitation_probability_max[i]),
+      crear('span', 'maxima', crear('span', 'solo-lector', 'Máxima: '), grados(dias.temperature_2m_max[i])),
+      crear('span', 'minima suave', crear('span', 'solo-lector', 'Mínima: '), grados(dias.temperature_2m_min[i])),
+    );
+  }));
 }
 
 function crearIcono(cielo) {
