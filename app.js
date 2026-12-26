@@ -163,6 +163,9 @@ function crearLugares(resultados) {
   });
 }
 
+// Nombres en castellano que el servicio no reconoce.
+const EQUIVALENCIAS = { gerona: 'Girona', lerida: 'Lleida', orense: 'Ourense', tarrasa: 'Terrassa' };
+
 async function buscar(texto) {
   $('resultados').hidden = true;
   if (texto.length < 2) {
@@ -170,11 +173,12 @@ async function buscar(texto) {
     return;
   }
 
+  const nombre = EQUIVALENCIAS[normalizar(texto)] ?? texto;
   mostrarMensaje('Buscando…');
   try {
-    const datos = await pedir(URL_LOCALIDADES, { name: texto, count: 100, language: 'es', format: 'json' });
+    const datos = await pedir(URL_LOCALIDADES, { name: nombre, count: 100, language: 'es', format: 'json' });
     if (!datos) return;
-    const lugares = crearLugares(ordenarResultados(datos.results ?? [], texto));
+    const lugares = crearLugares(ordenarResultados(datos.results ?? [], nombre));
     if (!lugares.length) {
       mostrarMensaje(`No se ha encontrado ninguna localidad llamada «${texto}». Revisa cómo está escrita.`, { error: true });
     } else if (lugares.length === 1) {
@@ -227,13 +231,14 @@ async function cargarTiempo(lugar) {
       latitude: lugar.latitud,
       longitude: lugar.longitud,
       current: 'temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day',
-      hourly: 'precipitation_probability',
+      hourly: 'temperature_2m,weather_code,precipitation_probability,is_day',
       forecast_days: 2,
       wind_speed_unit: 'kmh',
       timezone: 'auto',
     });
     if (!datos) return;
     pintarActual(lugar, datos);
+    pintarHoras(datos);
     ocultarMensaje();
     $('tiempo').hidden = false;
   } catch (error) {
@@ -264,6 +269,41 @@ function pintarActual(lugar, datos) {
   $('actual-viento').textContent = redondeado(actual.wind_speed_10m, ' km/h');
   $('actual-humedad').textContent = porcentaje(actual.relative_humidity_2m);
   $('actual-hora').textContent = `Actualizado a las ${actual.time.slice(11, 16)} (hora local)`;
+}
+
+function pintarHoras(datos) {
+  const { hourly: horas, current: actual } = datos;
+  const hoy = actual.time.slice(0, 10);
+  const primera = indiceHoraActual(datos);
+  const elementos = [];
+
+  for (let i = primera; i >= 0 && horas.time[i]?.startsWith(hoy); i++) {
+    const esAhora = i === primera;
+    // La primera columna repite el tiempo actual para no contradecir la tarjeta.
+    const cielo = esAhora
+      ? estadoCielo(actual.weather_code, actual.is_day !== 0)
+      : estadoCielo(horas.weather_code[i], horas.is_day[i] !== 0);
+    elementos.push(crear('li', '',
+      crear('span', 'hora', esAhora ? 'Ahora' : horas.time[i].slice(11, 16)),
+      crearIcono(cielo),
+      crear('span', 'grados', grados(esAhora ? actual.temperature_2m : horas.temperature_2m[i])),
+      crearLluvia(lluviaDesde(datos, i)),
+    ));
+  }
+  $('lista-horas').replaceChildren(...elementos);
+  $('lista-horas').scrollLeft = 0;
+}
+
+function crearIcono(cielo) {
+  const icono = crear('span', 'icono', cielo.icono);
+  icono.setAttribute('role', 'img');
+  icono.setAttribute('aria-label', cielo.texto);
+  icono.title = cielo.texto;
+  return icono;
+}
+
+function crearLluvia(probabilidad) {
+  return crear('span', 'lluvia', crear('span', 'solo-lector', 'Lluvia: '), porcentaje(probabilidad));
 }
 
 /* ---------- Arranque ---------- */
