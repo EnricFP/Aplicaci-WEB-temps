@@ -26,8 +26,9 @@
       <ul id="lista-favoritas"></ul>
     </nav>
 
-    <div id="mensaje" role="status" hidden>
-      <p id="mensaje-texto"></p>
+    <!-- Este aviso solo se ve si app.js no llega a ejecutarse: al arrancar lo sustituye. -->
+    <div id="mensaje" class="error" role="status">
+      <p id="mensaje-texto">La aplicación no puede funcionar aquí porque JavaScript está bloqueado. Ábrela en un navegador como Chrome, Safari, Edge o Firefox, no en una vista previa.</p>
       <button type="button" id="reintentar" hidden>Reintentar</button>
     </div>
 
