@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta el tiempo actual y la previsión de cualquier localidad.">
+  <meta name="theme-color" content="#eaf2fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1a2b" media="(prefers-color-scheme: dark)">
+  <title>El tiempo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛅</text></svg>">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main>
+    <h1>El tiempo</h1>
+
+    <form id="formulario" role="search">
+      <label for="busqueda">Localidad</label>
+      <div class="buscador">
+        <input id="busqueda" type="search" placeholder="Por ejemplo, Toledo" autocomplete="off" enterkeyhint="search">
+        <button type="submit" class="principal">Buscar</button>
+      </div>
+    </form>
+
+    <div id="mensaje" role="status" hidden>
+      <p id="mensaje-texto"></p>
+      <button type="button" id="reintentar" hidden>Reintentar</button>
+    </div>
+
+    <section id="resultados" aria-labelledby="titulo-resultados" hidden>
+      <h2 id="titulo-resultados">¿Qué localidad buscas?</h2>
+      <ul id="lista-resultados"></ul>
+      <button type="button" id="mas-resultados" hidden>Mostrar más</button>
+    </section>
+
+    <div id="tiempo" hidden>
+      <section class="tarjeta" aria-labelledby="lugar-nombre">
+        <div class="lugar">
+          <div>
+            <h2 id="lugar-nombre"></h2>
+            <p id="lugar-region" class="suave"></p>
+          </div>
+        </div>
+        <div class="ahora">
+          <span id="actual-icono" class="icono-grande" aria-hidden="true"></span>
+          <div>
+            <p id="actual-temperatura" class="temperatura"></p>
+            <p id="actual-estado"></p>
+          </div>
+        </div>
+        <dl class="detalles">
+          <div><dt>Sensación térmica</dt><dd id="actual-sensacion"></dd></div>
+          <div><dt>Prob. de lluvia</dt><dd id="actual-lluvia"></dd></div>
+          <div><dt>Viento</dt><dd id="actual-viento"></dd></div>
+          <div><dt>Humedad</dt><dd id="actual-humedad"></dd></div>
+        </dl>
+        <p id="actual-hora" class="suave"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="suave">Datos de <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)</footer>
+  <script src="app.js"></script>
+</body>
+</html>
