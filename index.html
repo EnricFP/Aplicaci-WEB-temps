@@ -22,6 +22,10 @@
       </div>
     </form>
 
+    <nav id="favoritas" aria-label="Localidades favoritas" hidden>
+      <ul id="lista-favoritas"></ul>
+    </nav>
+
     <div id="mensaje" role="status" hidden>
       <p id="mensaje-texto"></p>
       <button type="button" id="reintentar" hidden>Reintentar</button>
@@ -40,6 +44,7 @@
             <h2 id="lugar-nombre"></h2>
             <p id="lugar-region" class="suave"></p>
           </div>
+          <button type="button" id="favorita" aria-label="Favorita" aria-pressed="false">☆</button>
         </div>
         <div class="ahora">
           <span id="actual-icono" class="icono-grande" aria-hidden="true"></span>

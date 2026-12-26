@@ -4,6 +4,7 @@ const URL_LOCALIDADES = 'https://geocoding-api.open-meteo.com/v1/search';
 const URL_PREVISION = 'https://api.open-meteo.com/v1/forecast';
 const ESPERA_MAXIMA = 15000; // ms
 const RESULTADOS_POR_TANDA = 10;
+const CADUCIDAD = 15 * 60 * 1000; // ms hasta actualizar al volver a la app
 
 const $ = (id) => document.getElementById(id);
 
@@ -220,12 +221,75 @@ function crear(etiqueta, clase, ...contenido) {
   return elemento;
 }
 
+/* ---------- Última localidad y favoritas ---------- */
+
+// El navegador puede tener el almacenamiento bloqueado o lleno: la app sigue
+// funcionando, solo que sin recordar.
+function leer(clave) {
+  try {
+    return JSON.parse(localStorage.getItem(clave));
+  } catch {
+    return null;
+  }
+}
+
+function guardar(clave, valor) {
+  try {
+    localStorage.setItem(clave, JSON.stringify(valor));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const esLugar = (valor) =>
+  typeof valor?.nombre === 'string' && Number.isFinite(valor.latitud) && Number.isFinite(valor.longitud);
+
+let lugarActual = null;
+let cargadoEn = 0;
+let favoritas = [];
+
+const esFavorita = (lugar) => favoritas.some((favorita) => favorita.id === lugar.id);
+
+function alternarFavorita() {
+  favoritas = esFavorita(lugarActual)
+    ? favoritas.filter((favorita) => favorita.id !== lugarActual.id)
+    : [...favoritas, lugarActual];
+  if (!guardar('favoritas', favoritas)) {
+    mostrarMensaje('El navegador no permite guardar datos: las favoritas se perderán al cerrar la página.', { error: true });
+  }
+  pintarFavoritas();
+}
+
+function pintarFavoritas() {
+  $('favoritas').hidden = !favoritas.length;
+  $('lista-favoritas').replaceChildren(...favoritas.map((lugar) => {
+    const boton = crear('button', '', lugar.nombre);
+    boton.type = 'button';
+    boton.title = describirZona(lugar);
+    if (lugar.id === lugarActual?.id) boton.setAttribute('aria-current', 'true');
+    // Con dos favoritas del mismo nombre hace falta ver de dónde es cada una.
+    if (favoritas.some((otra) => otra.id !== lugar.id && otra.nombre === lugar.nombre)) {
+      boton.append(crear('span', 'suave', ` ${describirZona(lugar)}`));
+    }
+    boton.onclick = () => cargarTiempo(lugar);
+    return crear('li', '', boton);
+  }));
+
+  if (!lugarActual) return;
+  const guardada = esFavorita(lugarActual);
+  $('favorita').textContent = guardada ? '★' : '☆';
+  $('favorita').setAttribute('aria-pressed', guardada);
+  $('favorita').title = guardada ? 'Quitar de favoritas' : 'Guardar en favoritas';
+}
+
 /* ---------- Tiempo ---------- */
 
-async function cargarTiempo(lugar) {
+// Al actualizar se dejan a la vista los datos anteriores hasta tener los nuevos.
+async function cargarTiempo(lugar, { actualizar = false } = {}) {
   $('resultados').hidden = true;
-  $('tiempo').hidden = true;
-  mostrarMensaje(`Cargando el tiempo de ${lugar.nombre}…`);
+  if (!actualizar) $('tiempo').hidden = true;
+  mostrarMensaje(`${actualizar ? 'Actualizando' : 'Cargando'} el tiempo de ${lugar.nombre}…`);
   try {
     const datos = await pedir(URL_PREVISION, {
       latitude: lugar.latitud,
@@ -243,8 +307,12 @@ async function cargarTiempo(lugar) {
     pintarDias(datos.daily);
     ocultarMensaje();
     $('tiempo').hidden = false;
+    lugarActual = lugar;
+    cargadoEn = Date.now();
+    guardar('ultima', lugar);
+    pintarFavoritas();
   } catch (error) {
-    mostrarMensaje(textoDeError(error), { error: true, reintentar: () => cargarTiempo(lugar) });
+    mostrarMensaje(textoDeError(error), { error: true, reintentar: () => cargarTiempo(lugar, { actualizar }) });
   }
 }
 
@@ -333,3 +401,20 @@ $('formulario').addEventListener('submit', (evento) => {
   $('busqueda').blur(); // cierra el teclado del móvil
   buscar($('busqueda').value.trim());
 });
+
+$('favorita').addEventListener('click', alternarFavorita);
+
+document.addEventListener('visibilitychange', () => {
+  const libre = $('mensaje').hidden && !$('tiempo').hidden;
+  if (!document.hidden && libre && Date.now() - cargadoEn > CADUCIDAD) {
+    cargarTiempo(lugarActual, { actualizar: true });
+  }
+});
+
+const guardadas = leer('favoritas');
+favoritas = Array.isArray(guardadas) ? guardadas.filter(esLugar) : [];
+pintarFavoritas();
+
+const ultima = leer('ultima');
+if (esLugar(ultima)) cargarTiempo(ultima);
+else mostrarMensaje('Escribe una localidad para ver su tiempo.');
