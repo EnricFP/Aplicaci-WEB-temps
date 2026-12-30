@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aneto amb esquís</title>
+  <meta name="claude:search" content="Pla d'entrenament en català perquè un grup pugi i baixi l'Aneto amb esquís de muntanya al maig. Cada persona marca les sessions de gimnàs o de córrer i les sortides del cap de setmana, i veu el grup avançar pel perfil de la muntanya. Inclou rutes de la Cerdanya, material i criteris de seguretat. Ski touring training planner.">
+  <meta name="description" content="Pla d'entrenament del grup per fer l'Aneto amb esquís de muntanya al maig.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231746a2'/><path d='M3 26 13 13l4 4 6-10 6 19z' fill='white'/></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <div class="titol">
+      <h1>Aneto amb esquís</h1>
+      <p id="compte"></p>
+    </div>
+    <svg id="perfil" role="img" aria-label="Perfil de la ruta de l'Aneto amb la posició de cada persona del grup"></svg>
+  </header>
+
+  <nav aria-label="Seccions">
+    <a href="#setmana">Setmana</a>
+    <a href="#pla">Pla</a>
+    <a href="#sortides">Sortides</a>
+    <a href="#grup">Grup</a>
+    <a href="#cim">Aneto</a>
+  </nav>
+
+  <main>
+    <noscript><p class="avis">Aquesta pàgina necessita JavaScript. Obre-la amb Chrome, Safari, Edge o Firefox, no en una vista prèvia.</p></noscript>
+    <p id="toast" role="status"></p>
+
+    <section id="v-setmana">
+      <form id="alta" hidden>
+        <h2>Qui ets?</h2>
+        <p>El nom és el que veurà el grup. El nivell ajusta la durada de les sessions d'entre setmana.</p>
+        <label for="nom">Nom</label>
+        <input id="nom" maxlength="20" autocomplete="given-name" required>
+        <label for="nivell">Nivell actual</label>
+        <select id="nivell">
+          <option value="0.8">Començo: faig poc esport</option>
+          <option value="1" selected>Mitjà: entreno 2 o 3 dies per setmana</option>
+          <option value="1.2">Alt: ja faig sortides de més de 1.000 m</option>
+        </select>
+        <button class="fort">Desa</button>
+      </form>
+      <div class="cap">
+        <button type="button" id="enrere" aria-label="Setmana anterior">←</button>
+        <div><h2 id="s-titol"></h2><p id="s-dates"></p></div>
+        <button type="button" id="endavant" aria-label="Setmana següent">→</button>
+      </div>
+      <p id="s-fase"></p>
+      <ul id="sessions"></ul>
+      <h3>Temps als cims, dissabte i diumenge</h3>
+      <p class="nota">Previsió a l'alçada del cim. No diu res del perill d'allaus: mira sempre el butlletí.</p>
+      <div id="temps"></div>
+    </section>
+
+    <section id="v-pla" hidden>
+      <h2>Del gener al cim</h2>
+      <p>Les barres són els metres de pujada previstos cada cap de setmana. Cada tres o quatre setmanes n'hi ha una de més suau perquè el cos assimili la feina. Toca una setmana per obrir-la.</p>
+      <label for="data">Cap de setmana de l'Aneto</label>
+      <select id="data"></select>
+      <ol id="calendari"></ol>
+    </section>
+
+    <section id="v-sortides" hidden>
+      <h2>Sortides a la Cerdanya</h2>
+      <p>Ordenades de més fàcil a més exigent. Els desnivells són aproximats i surten de ressenyes públiques: abans d'anar-hi, baixeu-vos un track i comproveu l'accés i la neu.</p>
+      <p class="avis"><strong>El pla no decideix, decideix el butlletí.</strong> Amb perill 3 o més, quedeu-vos als itineraris balisats d'estació o canvieu de dia. DVA, pala i sonda a cada sortida fora d'estació, i sapigueu-los fer servir.</p>
+      <p class="enllacos">
+        <a href="https://meteofrance.com/meteo-montagne">Allaus França (Météo-France)</a>
+        <a href="https://www.aemet.es/es/eltiempo/prediccion/montana">Allaus Aneto (AEMET)</a>
+      </p>
+      <div id="rutes"></div>
+    </section>
+
+    <section id="v-grup" hidden>
+      <h2>El grup</h2>
+      <p>Cadascú marca els seus entrenaments al seu mòbil. Per veure-us tots, envieu el vostre enllaç al grup de WhatsApp: qui l'obre us afegeix o us actualitza.</p>
+      <p><button type="button" id="comparteix" class="fort">Comparteix el meu progrés</button></p>
+      <textarea id="enllac" readonly rows="3" aria-label="El teu enllaç" hidden></textarea>
+      <ul id="membres"></ul>
+      <form id="importa">
+        <label for="codi">Tens l'enllaç d'algú? Enganxa'l aquí</label>
+        <div class="fila"><input id="codi" autocomplete="off"><button>Afegeix</button></div>
+      </form>
+      <p><button type="button" id="edita">Canvia el meu nom o nivell</button></p>
+    </section>
+
+    <section id="v-cim" hidden>
+      <h2>Els dos dies de l'Aneto</h2>
+      <ol class="passos">
+        <li><strong>Dissabte: Llanos del Hospital → La Renclusa</strong><span>+400 m aprox. Per la pista fins a La Besurta (1.900 m) i pujada al refugi (2.140 m). Si la pista de La Besurta ja és oberta, sou a menys d'una hora del refugi.</span></li>
+        <li><strong>Diumenge: La Renclusa → Aneto (3.404 m)</strong><span>+1.265 m aprox., unes 5 hores. Sortida de nit amb frontal. Glacera, coll de Coronas i pala final. Els esquís es queden a l'avantcim; el pas de Mahoma és una cresta aèria que es fa a peu.</span></li>
+        <li><strong>Baixada: Aneto → Llanos del Hospital</strong><span>−1.650 m aprox. La neu de maig s'estova amb el sol: fixeu una hora límit de mitja volta i respecteu-la encara que el cim sigui a prop.</span></li>
+      </ol>
+
+      <h3>Esteu a punt?</h3>
+      <p>Si no podeu marcar tots aquests punts, aneu-hi amb guia o ajorneu-ho. Contractar un guia d'alta muntanya és l'opció més prudent si ningú del grup té experiència en glacera.</p>
+      <ul class="llista" id="apunt"></ul>
+
+      <h3>Mitja volta, sense discutir</h3>
+      <ul class="punts">
+        <li>El butlletí d'allaus o el guarda del refugi ho desaconsellen.</li>
+        <li>De nit no ha regelat i la neu ja és tova a la sortida.</li>
+        <li>Hi ha boira a la glacera, tempesta prevista o vent fort a la cresta.</li>
+        <li>Algú va massa lent, es troba malament o no ho veu clar.</li>
+        <li>Heu arribat a l'hora límit.</li>
+      </ul>
+
+      <h3>Gestions</h3>
+      <ul class="llista" id="gestions"></ul>
+      <p class="enllacos">
+        <a href="https://fam.es/refugios/listado-de-refugios/renclusa">Refugi de La Renclusa</a>
+        <a href="https://anetoseguro.com/en/aproximacion/">Aneto Seguro: accessos i rutes</a>
+        <a href="https://www.rednaturaldearagon.com/">Avisos del parc natural</a>
+      </p>
+      <p>Refugi: <strong>974 344 646</strong>. Emergències a Espanya i a França: <strong>112</strong>.</p>
+
+      <h3>Material</h3>
+      <div class="dos">
+        <div><h4>Cadascú</h4><ul class="llista" id="mat-jo"></ul></div>
+        <div><h4>Entre tots</h4><ul class="llista" id="mat-grup"></ul></div>
+      </div>
+      <p class="nota">La glacera ha perdut gruix i canvia cada any. El GREIM i Montaña Segura han recomanat evitar el Portillón Superior i passar per l'ibón del Salterillo. Era un avís d'estiu: pregunteu al refugi quina línia és bona amb esquís aquella setmana.</p>
+    </section>
+  </main>
+  <footer>Pla orientatiu, no substitueix un metge, un entrenador ni un guia. Temps: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</footer>
+  <script src="app.js"></script>
+</body>
+</html>
