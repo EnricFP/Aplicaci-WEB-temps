@@ -187,10 +187,11 @@ function perfil() {
     const r = resum(p); const t = (r.cim ? 1 : r.part * .97) * .92;
     let i = 0; while (i < LLOCS.length - 2 && LLOCS[i + 1][0] < t) i++;
     const [t0, a0] = LLOCS[i]; const [t1, a1] = LLOCS[i + 1];
-    const x = X(t); const y = Y(a0 + (a1 - a0) * (t - t0) / (t1 - t0));
-    const pis = usats.filter((u) => Math.abs(u - x) < 90).length; usats.push(x);
-    const dreta = x > w - 110;
-    s += `<circle class="punt ${p.jo ? 'jo' : ''}" cx="${x}" cy="${y - 1 - pis * 19}" r="8"/><text class="nom" x="${x + (dreta ? -12 : 10)}" y="${y - 10 - pis * 19}" text-anchor="${dreta ? 'end' : 'start'}">${esc(p.nom)}</text>`;
+    // Qui va a prop d'un altre s'apila a sobre seu, perquè els noms no es trepitgin
+    const px = X(t); let g = usats.find((u) => Math.abs(u.x - px) < 60);
+    if (!g) { g = { x: px, y: Y(a0 + (a1 - a0) * (t - t0) / (t1 - t0)), n: 0 }; usats.push(g); }
+    const y = g.y - 22 * g.n++; const esq = g.x > 130;
+    s += `<circle class="punt ${p.jo ? 'jo' : ''}" cx="${g.x}" cy="${y}" r="8"/><text class="nom" x="${g.x + (esq ? -13 : 12)}" y="${y - (esq ? 0 : 8)}" text-anchor="${esq ? 'end' : 'start'}">${esc(p.nom)}</text>`;
   }
   svg.innerHTML = s;
 }
