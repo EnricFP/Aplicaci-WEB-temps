@@ -8,7 +8,11 @@ Un cop a la branca `main`: <https://enricfp.github.io/Aplicaci-WEB-temps/aneto/>
 - Cada mòbil desa el seu progrés (`localStorage`). El grup es comparteix amb enllaços que
   porten el nom i els entrenaments fets; no hi ha sincronització automàtica.
 - El pla, les fases i les dates són a la part de dalt d'`app.js`; les rutes, a `rutes.js`.
-- `gpx.js` obre un GPX al navegador i en desa només el perfil reduït, al mateix mòbil.
+- `gpx.js` pinta el mapa i el perfil de cada ruta. També obre un GPX al navegador i en desa
+  només una versió reduïda, al mateix mòbil.
+- `mapes/` i `tracats.js` els genera `eines/genera_mapes.py` a partir del relleu i
+  d'OpenStreetMap. Els traçats són orientatius, no tracks gravats.
+- `leaflet/` és Leaflet 1.9.4 (llicència BSD-2).
 - `URL_APP`, a `app.js`, és l'adreça que surt als enllaços compartits.
 
 ## Fonts

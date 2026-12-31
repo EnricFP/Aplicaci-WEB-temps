@@ -59,31 +59,31 @@ const FASES = {
 };
 const LLIURE = { gim: '{30} min suaus: bici, natació o mobilitat.', correr: '{30} min molt suaus, o caminar.' };
 
-// m: metres del cap de setmana. «Assaig» vol dir amb la motxilla de l'Aneto.
-const S = (id, fase, ruta, m, titol, prova) => ({ id, fase, ruta, m, titol, prova });
+// m: metres del cap de setmana, sempre 700 o més. ruta2: la del diumenge, si són dos dies.
+const S = (id, fase, ruta, m, titol, prova, ruta2) => ({ id, fase, ruta, m, titol, prova, ruta2 });
 const BASE = [
-  S('s1', 'adaptacio', 'colis', 300, 'Primera foqueja', 'Regleu fixacions i pells. Cerca amb DVA a l’aparcament, tothom.'),
-  S('s2', 'adaptacio', 'dyna', 430, 'Ritme còmode', 'Pugeu a un ritme que us deixi parlar. Voltes maria en pendent suau.'),
-  S('s3', 'adaptacio', 'campcardos', 600, 'Primera vall', 'Beure i menjar cada 45 min. Llegiu el butlletí junts abans de sortir.'),
-  S('s4', 'suau', 'calma', 540, 'Sortida curta i DVA', 'Rescat complet amb cronòmetre: cercar, sondejar i palejar.'),
-  S('s5', 'base', 'campcardos', 700, 'Allargar la vall', 'Voltes maria netes a banda i banda. Baixada en neu no trepitjada.'),
-  S('s6', 'base', 'comador', 830, 'Guanyar alçada', 'Fins al coll de 2.750 m, sense el tram rocós. Ganivetes: poseu-les abans de necessitar-les.'),
-  S('s7', 'base', 'puigmal', 950, 'Primer cim gran', 'Apunteu quants metres per hora feu. L’objectiu són 300–350 m/h.'),
-  S('s8', 'suau', 'colis', 450, 'Sortida curta i grampons', 'Caminar amb grampons i autodetenció amb piolet, en pendent curt i segur.'),
-  S('s9', 'forca', 'puigmal', 950, 'Puigmal, més fluid', 'Mateixa ruta que fa dues setmanes: compareu el temps i les sensacions.'),
-  S('s10', 'forca', 'carlitpla', 1150, 'Dia llarg al Carlit', 'Més de 20 km. Practiqueu orientació amb mapa i GPS.'),
-  S('s11', 'forca', 'comador', 1330, 'Dos dies seguits', 'Dissabte 830 m i diumenge 500 m a Campcardós. Aprendre a pujar cansats.'),
-  S('s12', 'suau', 'dyna', 430, 'Sortida curta i corda', 'Encordar-se, caminar encordats i nus de vuit. Millor amb un guia.'),
-  S('s13', 'especific', 'puigmal', 1600, 'Cap de setmana gran', 'Dissabte Puigmal i diumenge uns 650 m suaus. Tota la motxilla de l’Aneto.'),
-  S('s14', 'especific', 'puigpedros', 1400, 'Puigpedrós en dos dies', 'Dormir a la muntanya o a la vall i sortir a trenc d’alba.'),
-  S('s15', 'suau', 'comador', 500, 'Mitja pujada i avall', 'Baixar bé en neu primavera. Reviseu pells, cantells i grampons.'),
-  S('s16', 'especific', 'puigmal', 1400, 'Assaig general', 'Sortida de nit amb frontal. Repetiu l’últim tram fins a sumar 1.400 m en un dia.'),
-  S('s17', 'especific', 'comador', 1430, 'Últim cap de setmana fort', 'Dissabte 830 m i diumenge 600 m. Decidiu si aneu a l’Aneto sols o amb guia.'),
-  S('s18', 'afinar', 'comador', 600, 'Última sortida, sense cansar-se', 'Proveu el material definitiu. Mireu la previsió i les condicions de l’Aneto.'),
+  S('s1', 'adaptacio', 'cambraesp', 700, 'Primera foqueja', 'Regleu fixacions i pells. Cerca amb DVA a l’aparcament, tothom.'),
+  S('s2', 'adaptacio', 'einavall', 735, 'Ritme còmode', 'Pugeu a un ritme que us deixi parlar. Voltes maria en pendent suau.'),
+  S('s3', 'adaptacio', 'campcardos', 720, 'Primera vall llarga', 'Beure i menjar cada 30–45 min. Llegiu el butlletí junts abans de sortir.'),
+  S('s4', 'suau', 'cambraesp', 700, 'Sortida còmoda i DVA', 'Sense pressa. Rescat complet amb cronòmetre: cercar, sondejar i palejar.'),
+  S('s5', 'base', 'comador', 830, 'Guanyar alçada', 'Fins al coll de 2.750 m, sense el tram rocós. Voltes maria netes a banda i banda.'),
+  S('s6', 'base', 'portella', 1000, 'Primers mil metres', 'Dia de fons. Ganivetes: poseu-les abans de necessitar-les.'),
+  S('s7', 'base', 'puigmal', 1080, 'Primer cim gran', 'Apunteu quants metres per hora feu. L’objectiu són 300–350 m/h.'),
+  S('s8', 'suau', 'campcardos', 720, 'Sortida còmoda i grampons', 'Caminar amb grampons i autodetenció amb piolet, en pendent curt i segur.'),
+  S('s9', 'forca', 'petitperic', 1000, 'Cim nou al Capcir', 'Mireu si pugeu més de pressa que al Puigmal amb les mateixes sensacions.'),
+  S('s10', 'forca', 'einapic', 1200, 'Dia llarg a Eina', 'Més de 17 km. Practiqueu orientació amb mapa i GPS.'),
+  S('s11', 'forca', 'comador', 1565, 'Dos dies seguits', 'Dissabte 830 m i diumenge 735 m. Aprendre a pujar cansats.', 'einavall'),
+  S('s12', 'suau', 'einavall', 735, 'Sortida còmoda i corda', 'Encordar-se, caminar encordats i nus de vuit. Millor amb un guia.'),
+  S('s13', 'especific', 'puigmal', 1780, 'Cap de setmana gran', 'Dissabte 1.080 m i diumenge 700 m suaus. Tota la motxilla de l’Aneto.', 'cambraesp'),
+  S('s14', 'especific', 'puigpedros', 1400, 'Puigpedrós', 'En un dia, sortint a trenc d’alba, o en dos amb nit a la vall.'),
+  S('s15', 'suau', 'comador', 830, 'Sortida còmoda en neu primavera', 'Baixar bé en neu tova. Reviseu pells, cantells i grampons.'),
+  S('s16', 'especific', 'finestrelles', 1230, 'Assaig general', 'Sortida de nit amb frontal i motxilla de l’Aneto. Si falta neu a baix, esquís a l’esquena.'),
+  S('s17', 'especific', 'petitperic', 1830, 'Últim cap de setmana fort', 'Dissabte 1.000 m i diumenge 830 m. Decidiu si aneu a l’Aneto sols o amb guia.', 'comador'),
+  S('s18', 'afinar', 'comador', 830, 'Última sortida, sense cansar-se', 'Molt suau. Proveu el material definitiu i mireu les condicions de l’Aneto.'),
   S('s19', 'afinar', null, 1665, 'Aneto, 3.404 m', 'Dissabte a La Renclusa. Diumenge, cim i baixada amb esquís.'),
 ];
-const EXTRA1 = S('e1', 'forca', 'puigmal', 950, 'Consolidar el ritme', 'Ritme constant, amb parades de menys de 10 min.');
-const EXTRA2 = S('e2', 'especific', 'comador', 1200, 'Un dia més llarg', 'Repetiu el tram alt fins a sumar metres. Sortida de matinada.');
+const EXTRA1 = S('e1', 'forca', 'puigmalllo', 940, 'Consolidar el ritme', 'Ritme constant, amb parades de menys de 10 min.');
+const EXTRA2 = S('e2', 'especific', 'negre', 1310, 'Un dia més llarg', 'Més de 20 km. Sortida de matinada.');
 
 const dataDe = (iso) => { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d); };
 const sumaDies = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -214,13 +214,25 @@ function pintaSetmana() {
       <div class="tria" role="group" aria-label="Gimnàs o córrer"><button type="button" id="g-${k}" data-t="${t}" data-m="gim" aria-pressed="${mode === 'gim'}">Gimnàs</button><button type="button" id="r-${k}" data-t="${t}" data-m="correr" aria-pressed="${mode === 'correr'}">Córrer</button></div>
       <p>${minuts(cont[mode])}</p></div></li>`;
   };
+  pintaMapes();
   const r = RUTES[s.ruta]; const k = `${s.id}x`;
   $('sessions').innerHTML = sessio('f', 'Dimarts', 'Força', f.forca) + sessio('o', 'Dimecres, opcional', 'Rodar suau', LLIURE) + sessio('m', 'Dijous', 'Motor', f.motor)
     + `<li class="sortida"><input type="checkbox" id="c-${k}" data-k="${k}" ${e.fets[k] ? 'checked' : ''}><div><span class="dia">Cap de setmana, ${curt.format(sumaDies(dl, 5))}</span><label for="c-${k}">${s.titol}</label><p class="metres">+${milers(s.m)} m</p>
-      ${r ? `<p><strong>${r.nom}.</strong> ${hores(r.h)} hores la ruta. Cotxe: ${r.cotxe.toLowerCase()}.</p>` : ''}<p>${s.prova}</p>
-      ${r ? `<p><button type="button" id="veure" data-ruta="${s.ruta}">Com és la ruta i tracks</button></p><p class="nota">Calculeu uns ${racio(r.h)}. <a href="#menjar">Què menjar</a></p>` : '<p class="nota"><a href="#menjar">Què menjar els dos dies</a></p>'}
+      ${[s.ruta, s.ruta2].filter(Boolean).map((x) => `<p><strong>${RUTES[x].nom}.</strong> ${milers(RUTES[x].m)} m, ${hores(RUTES[x].h)} hores. Cotxe: ${RUTES[x].cotxe.toLowerCase()}.</p>`).join('')}<p>${s.prova}</p>
+      ${r ? `${vista < 4 ? '<p>Si algú va just, gireu abans: el que compta és sortir.</p>' : ''}<p class="tria">${[s.ruta, s.ruta2].filter(Boolean).map((x, i) => `<button type="button" id="veure${i}" data-ruta="${x}">Com és${s.ruta2 ? `: ${i ? 'diumenge' : 'dissabte'}` : ' la ruta i tracks'}</button>`).join('')}</p><p class="nota">Calculeu uns ${racio(r.h)}${s.ruta2 ? ' el dissabte' : ''}. <a href="#menjar">Què menjar</a></p>` : '<p class="nota"><a href="#menjar">Què menjar els dos dies</a></p>'}
       ${e.fets[k] && !cim ? `<div class="real"><label for="metres">Metres que has pujat</label><input id="metres" type="number" inputmode="numeric" min="0" max="6000" step="10" value="${Number(e.metres[s.id] ?? s.m)}"></div>` : ''}
-      ${r ? '<p class="nota">Si el perill d’allaus és 3 o més, feu un itinerari balisat d’estació.</p>' : '<p><a href="#cim">Horari, material i criteris de mitja volta</a></p>'}</div></li>`;
+      ${r ? '<p class="nota">Si el perill d’allaus és 3 o més, feu un itinerari balisat d’estació (pla B, a Sortides).</p>' : '<p><a href="#cim">Horari, material i criteris de mitja volta</a></p>'}</div></li>`;
+}
+
+// El mapa de la setmana només es torna a muntar quan canvia la ruta
+let mapes = []; let mapesDe = '';
+function pintaMapes() {
+  const s = pla[vista]; const ids = s.ruta ? [s.ruta, s.ruta2].filter(Boolean) : ['aneto'];
+  if (mapesDe === ids.join()) return;
+  for (const m of mapes) m.treu();
+  mapesDe = ids.join();
+  $('mapa-setmana').innerHTML = ids.map((x) => `<h3>${ids.length > 1 ? (x === s.ruta ? 'Dissabte: ' : 'Diumenge: ') : ''}${RUTES[x]?.nom ?? 'Llanos del Hospital – Aneto'}</h3><div class="gpx"></div>`).join('');
+  mapes = [...$('mapa-setmana').querySelectorAll('.gpx')].map((c, i) => muntaMapa(c, ids[i], { fitxa: false }));
 }
 
 function pintaPla() {
@@ -230,7 +242,7 @@ function pintaPla() {
     const nom = s.fase === 'suau' ? fase : FASES[s.fase].nom;
     const cap = nom !== fase ? `<li class="fase">${nom}</li>` : ''; fase = nom;
     const n = ['f', 'm', 'x'].filter((t) => e.fets[s.id + t]).length;
-    return `${cap}<li><button type="button" data-i="${i}" class="${s.fase === 'suau' ? 'suau' : ''} ${s.id === 's19' ? 'final' : ''} ${i === ara ? 'ara' : ''}"><span>${curt.format(sumaDies(inici, i * 7 + 5))}</span><span>${s.titol} · ${milers(s.m)} m<span class="barra" style="width:${s.m / 17}%"></span></span><span class="fets">${n} de 3</span></button></li>`;
+    return `${cap}<li><button type="button" data-i="${i}" class="${s.fase === 'suau' ? 'suau' : ''} ${s.id === 's19' ? 'final' : ''} ${i === ara ? 'ara' : ''}"><span>${curt.format(sumaDies(inici, i * 7 + 5))}</span><span>${s.titol} · ${milers(s.m)} m<span class="barra" style="width:${s.m / 18.3}%"></span></span><span class="fets">${n} de 3</span></button></li>`;
   }).join('');
 }
 
@@ -251,15 +263,18 @@ for (const [id, items] of Object.entries(LLISTES)) {
   $(id).innerHTML = items.map((t, i) => `<li><label><input type="checkbox" id="${id}-${i}" data-check="${id}-${i}" ${e.checks[`${id}-${i}`] ? 'checked' : ''}><span>${t}</span></label></li>`).join('');
 }
 const llistaWebs = (webs) => `<ul class="webs">${webs.map(([n, u, q]) => `<li><a href="${u}">${n}</a><span class="nota">${q}</span></li>`).join('')}</ul>`;
-const alPla = new Set(BASE.map((s) => s.ruta));
-$('rutes').innerHTML = Object.entries(RUTES).map(([id, r]) => `<details id="ruta-${id}"><summary><span class="metres">${milers(r.m)} m</span><span><strong>${r.nom}</strong><br><span class="nota">${r.nivell} · ${hores(r.h)} h · cotxe: ${r.cotxe.toLowerCase()}${alPla.has(id) ? '' : ' · alternativa'}</span></span></summary>
+const alPla = new Set([...BASE, EXTRA1, EXTRA2].flatMap((s) => [s.ruta, s.ruta2]));
+const grups = [['Al pla', (id, r) => alPla.has(id)], ['Alternatives', (id, r) => !alPla.has(id) && !r.plaB], ['Pla B, per a dies de perill d’allaus', (id, r) => r.plaB]];
+const fitxa = ([id, r]) => `<details id="ruta-${id}"><summary><span class="metres">${milers(r.m)} m</span><span><strong>${r.nom}</strong><br><span class="nota">${r.nivell} · ${hores(r.h)} h · cotxe: ${r.cotxe.toLowerCase()}</span></span></summary>
   <dl><div><dt>Pujada</dt><dd>${milers(r.m)} m</dd></div><div><dt>Durada total</dt><dd>${hores(r.h)} h${r.calculat ? ' (càlcul nostre)' : ''}</dd></div>${r.km ? `<div><dt>Distància</dt><dd>${r.km}</dd></div>` : ''}<div><dt>Dificultat</dt><dd>${r.esqui}</dd></div></dl>
+  <div class="gpx" data-gpx="${id}"></div>
   <h4>Com és</h4><ol class="com">${r.com.map((c) => `<li>${c}</li>`).join('')}</ol>
   <h4>Arribar-hi amb cotxe: ${r.cotxe.toLowerCase()}</h4><p>${r.arribar}</p>
   <h4>Compte amb</h4><p>${r.perill}</p>
-  <h4>Tracks i ressenyes</h4>${llistaWebs(r.webs)}<div class="gpx" data-gpx="${id}"></div></details>`).join('');
+  <h4>Tracks i ressenyes</h4>${llistaWebs(r.webs)}</details>`;
+$('rutes').innerHTML = grups.map(([nom, es]) => `<h3>${nom}</h3>${Object.entries(RUTES).filter(([id, r]) => es(id, r)).sort((x, y) => x[1].m - y[1].m).map(fitxa).join('')}`).join('');
 $('webs-aneto').innerHTML = llistaWebs(WEBS_ANETO);
-for (const c of document.querySelectorAll('[data-gpx]')) muntaGpx(c, c.dataset.gpx, RUTES[c.dataset.gpx]?.m ?? 1665);
+for (const c of document.querySelectorAll('[data-gpx]')) muntaMapa(c, c.dataset.gpx, { fitxa: true });
 
 // Grams per quilo i dia: hidrats [mín., màx.] segons el dia
 const DIES = [['Descans', 3, 5, 'Dilluns i divendres al migdia'], ['Entrenament', 5, 7, 'Dimarts, dimecres i dijous'], ['Vigília i sortida', 6, 8, 'Divendres al vespre, dissabte i diumenge']];
