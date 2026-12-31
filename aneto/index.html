@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aneto amb esquís</title>
-  <meta name="claude:search" content="Pla d'entrenament en català perquè un grup pugi i baixi l'Aneto amb esquís de muntanya al maig. Cada persona marca les sessions de gimnàs o de córrer i les sortides del cap de setmana, i veu el grup avançar pel perfil de la muntanya. Inclou rutes de la Cerdanya, material i criteris de seguretat. Ski touring training planner.">
+  <meta name="claude:search" content="Pla d'entrenament en català perquè un grup pugi i baixi l'Aneto amb esquís de muntanya al maig. Cada persona marca les sessions de gimnàs o de córrer i les sortides del cap de setmana, i veu el grup avançar pel perfil de la muntanya. Inclou fitxes de rutes de la Cerdanya amb tracks, alimentació, material i criteris de seguretat. Ski touring training planner.">
   <meta name="description" content="Pla d'entrenament del grup per fer l'Aneto amb esquís de muntanya al maig.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231746a2'/><path d='M3 26 13 13l4 4 6-10 6 19z' fill='white'/></svg>">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
@@ -23,6 +23,7 @@
     <a href="#setmana">Setmana</a>
     <a href="#pla">Pla</a>
     <a href="#sortides">Sortides</a>
+    <a href="#menjar">Menjar</a>
     <a href="#grup">Grup</a>
     <a href="#cim">Aneto</a>
   </nav>
@@ -67,13 +68,72 @@
 
     <section id="v-sortides" hidden>
       <h2>Sortides a la Cerdanya</h2>
-      <p>Ordenades de més fàcil a més exigent. Els desnivells són aproximats i surten de ressenyes públiques: abans d'anar-hi, baixeu-vos un track i comproveu l'accés i la neu.</p>
+      <p>Toca una ruta per veure com és, com s'hi arriba i els tracks. Les dades són aproximades: abans d'anar-hi, llegiu la ressenya original i baixeu-vos el track. A Wikiloc cal un compte per descarregar-lo.</p>
       <p class="avis"><strong>El pla no decideix, decideix el butlletí.</strong> Amb perill 3 o més, quedeu-vos als itineraris balisats d'estació o canvieu de dia. DVA, pala i sonda a cada sortida fora d'estació, i sapigueu-los fer servir.</p>
       <p class="enllacos">
         <a href="https://meteofrance.com/meteo-montagne">Allaus França (Météo-France)</a>
         <a href="https://www.aemet.es/es/eltiempo/prediccion/montana">Allaus Aneto (AEMET)</a>
       </p>
       <div id="rutes"></div>
+      <h3>Entendre la dificultat</h3>
+      <ul class="punts">
+        <li><strong>Pujada:</strong> F és fàcil, R demana certa experiència i PD ja demana tècnica de grampons i piolet.</li>
+        <li><strong>Esquí:</strong> de l'1.1 al 5. L'1 és suau, el 2 arriba a uns 35° i el 3 ja és dret i obliga a no caure.</li>
+        <li><strong>Allaus:</strong> la majoria surten en pendents de 30° o més. Un número baix no vol dir ruta segura.</li>
+      </ul>
+      <h3>Anar-hi amb cotxe</h3>
+      <p>De l'1 de novembre al 31 de març, molts municipis francesos de muntanya obliguen a portar pneumàtics d'hivern o cadenes. Porteu-les sempre, i pala. Comproveu l'estat dels colls abans de sortir de casa.</p>
+    </section>
+
+    <section id="v-menjar" hidden>
+      <h2>Menjar per pujar</h2>
+      <p>Són xifres generals per a adults sans que fan esport. El pes només es desa en aquest mòbil i no s'envia al grup.</p>
+      <div class="real"><label for="pes">El teu pes, en kg</label><input id="pes" type="number" inputmode="numeric" min="35" max="160"></div>
+      <ul id="dosis"></ul>
+
+      <h3>Durant la setmana</h3>
+      <ul class="menu">
+        <li><strong>Dilluns, descans</strong><span>Dinar: llenties amb verdures i ou dur. Sopar: peix al forn, patata i amanida.</span></li>
+        <li><strong>Dimarts, força</strong><span>Dinar: arròs amb pollastre i verdures. Després d'entrenar: iogurt amb fruita i civada. Sopar: truita, pa i verdura.</span></li>
+        <li><strong>Dimecres, suau</strong><span>Dinar: cigrons amb espinacs. Sopar: sopa, gall dindi o tofu, i pa.</span></li>
+        <li><strong>Dijous, motor</strong><span>Dinar: pasta amb tonyina i tomàquet. 1–2 h abans: plàtan o torrada amb mel. Sopar: arròs, salmó i verdura.</span></li>
+        <li><strong>Divendres, vigília</strong><span>Dinar normal. Sopar d'hora: pasta o arròs, poca salsa, poca fibra i res que no hàgiu provat. Beveu durant tot el dia.</span></li>
+        <li><strong>Dissabte, sortida</strong><span>Esmorzar 2–3 h abans: civada o pa amb mel, plàtan i iogurt. En arribar: hidrats i proteïna abans d'una hora. Sopar complet.</span></li>
+        <li><strong>Diumenge, sortida o descans</strong><span>Si repetiu, el mateix esmorzar. Si descanseu, plat d'arròs o patata amb proteïna i molta verdura.</span></li>
+      </ul>
+      <p>No feu dieta per aprimar-vos les setmanes de força ni les específiques: menjar poc empitjora la recuperació i augmenta les lesions.</p>
+
+      <h3>Durant l'excursió</h3>
+      <div class="real"><label for="hores">Hores de la sortida</label><input id="hores" type="number" inputmode="decimal" min="1" max="14" step="0.5" value="6"></div>
+      <p>Necessitaràs uns <strong id="racio"></strong>.</p>
+      <ul class="punts">
+        <li>Menja una mica cada 30–45 min des de la primera hora, sense esperar a tenir gana.</li>
+        <li>Fes glops cada 15–20 min. Amb fred no tens set, però perds aigua igual.</li>
+        <li>Porta un termo amb te ensucrat o brou. El tub de la bossa d'aigua es glaça: millor ampolla dins la motxilla.</li>
+        <li>Guarda el menjar a la butxaca de dins: les barretes i els gels es tornen durs amb el fred.</li>
+        <li>Afegeix alguna cosa salada en sortides de més de 3 hores.</li>
+        <li>Porta sempre una ració extra que no pensis menjar-te. Alcohol, només a baix i després.</li>
+      </ul>
+      <h4>Quants hidrats porta cada cosa, aproximadament</h4>
+      <ul id="aliments">
+        <li><span>1 plàtan</span><strong>25 g</strong></li>
+        <li><span>2 dàtils grossos</span><strong>35 g</strong></li>
+        <li><span>1 barreta de cereals</span><strong>25 g</strong></li>
+        <li><span>1 gel</span><strong>25 g</strong></li>
+        <li><span>Mig entrepà petit de formatge o pernil</span><strong>25 g</strong></li>
+        <li><span>Mig litre de beguda isotònica</span><strong>30 g</strong></li>
+        <li><span>1 grapat de fruits secs</span><strong>5–10 g</strong></li>
+      </ul>
+
+      <h3>Els dos dies de l'Aneto</h3>
+      <ul class="punts">
+        <li><strong>Dissabte:</strong> dineu bé abans de sortir de Llanos i sopeu al refugi. Repetiu d'arròs, pasta o pa.</li>
+        <li><strong>Esmorzar de matinada:</strong> pregunteu al refugi a quina hora el serveixen i si preparen pícnic. Si no us entra res tan d'hora, preneu alguna cosa líquida i ensucrada i comenceu a menjar a la primera hora.</li>
+        <li><strong>Diumenge:</strong> compteu 10 hores de menjar i uns 4–5 litres d'aigua. Sortiu amb 2–3 litres, porteu fogonet lleuger per fondre neu i beveu molt abans de sortir i en tornar al refugi.</li>
+        <li><strong>Res de nou:</strong> porteu només el que ja hàgiu provat a l'assaig general.</li>
+      </ul>
+      <p class="avis">Si tens diabetis, celiaquia, una altra malaltia, estàs embarassada o has tingut un trastorn alimentari, no segueixis aquestes xifres: demana un pla a un dietista-nutricionista.</p>
+      <p class="nota">Base: recomanacions de l'ACSM per a esport de resistència (30–60 g d'hidrats per hora). Més detall: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807">revisió científica</a> i <a href="https://www.theuiaa.org/documents/mountainmedicine/SPANISH_MedCom_Stand_No_4_Nutrition_2008_V1-2.pdf">nutrició a la muntanya, UIAA</a>. Els menús són exemples.</p>
     </section>
 
     <section id="v-grup" hidden>
@@ -93,9 +153,12 @@
       <h2>Els dos dies de l'Aneto</h2>
       <ol class="passos">
         <li><strong>Dissabte: Llanos del Hospital → La Renclusa</strong><span>+400 m aprox. Per la pista fins a La Besurta (1.900 m) i pujada al refugi (2.140 m). Si la pista de La Besurta ja és oberta, sou a menys d'una hora del refugi.</span></li>
-        <li><strong>Diumenge: La Renclusa → Aneto (3.404 m)</strong><span>+1.265 m aprox., unes 5 hores. Sortida de nit amb frontal. Glacera, coll de Coronas i pala final. Els esquís es queden a l'avantcim; el pas de Mahoma és una cresta aèria que es fa a peu.</span></li>
+        <li><strong>Diumenge: La Renclusa → Aneto (3.404 m)</strong><span>+1.265 m aprox., unes 5 hores. Sortida de nit amb frontal. Glacera, coll de Coronas (3.196 m) i pala final. Amb la baixada, compteu unes 10 hores. Els esquís es queden a l'avantcim; el pas de Mahoma és una cresta aèria que es fa a peu.</span></li>
         <li><strong>Baixada: Aneto → Llanos del Hospital</strong><span>−1.650 m aprox. La neu de maig s'estova amb el sol: fixeu una hora límit de mitja volta i respecteu-la encara que el cim sigui a prop.</span></li>
       </ol>
+
+      <h3>Tracks i ressenyes</h3>
+      <div id="webs-aneto"></div>
 
       <h3>Esteu a punt?</h3>
       <p>Si no podeu marcar tots aquests punts, aneu-hi amb guia o ajorneu-ho. Contractar un guia d'alta muntanya és l'opció més prudent si ningú del grup té experiència en glacera.</p>
@@ -128,6 +191,7 @@
     </section>
   </main>
   <footer>Pla orientatiu, no substitueix un metge, un entrenador ni un guia. Temps: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</footer>
+  <script src="rutes.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

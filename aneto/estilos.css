@@ -36,7 +36,7 @@ header { position: relative; background: linear-gradient(var(--cel), var(--cel2)
 #perfil .nom { fill: #fff; font-size: 14px; font-weight: 600; }
 
 nav { position: sticky; top: 0; z-index: 2; display: flex; overflow-x: auto; background: var(--neu); border-bottom: 1px solid var(--ratlla); padding-inline: max(calc(5vw - 12px), 4px); }
-nav a { flex: none; padding: 12px; min-height: 48px; text-decoration: none; font-weight: 600; color: var(--suau); border-bottom: 3px solid transparent; }
+nav a { flex: none; padding: 12px 10px; min-height: 48px; text-decoration: none; font-weight: 600; color: var(--suau); border-bottom: 3px solid transparent; }
 nav a[aria-current] { color: var(--ink); border-color: var(--taronja); }
 
 main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
@@ -91,8 +91,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 #calendari .fets { text-align: right; color: var(--suau); font-size: 15px; }
 #calendari .fase { padding: 18px 4px 6px; font-weight: 700; font-size: 18px; }
 
-#rutes article { padding: 16px 0; border-top: 1px solid var(--ratlla); display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 16px; }
-#rutes article > div { display: grid; gap: 4px; }
+#rutes details { border-top: 1px solid var(--ratlla); scroll-margin-top: 56px; }
+#rutes details[open] { padding-bottom: 20px; }
+#rutes summary { display: grid; grid-template-columns: 100px minmax(0, 1fr) 20px; gap: 12px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; }
+#rutes summary::-webkit-details-marker { display: none; }
+#rutes summary::after { content: '+'; font-size: 26px; text-align: center; }
+#rutes details[open] summary::after { content: '−'; }
+#rutes .metres { font-size: 25px; }
+#rutes h4 { margin-top: 14px; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; margin: 4px 0 0; padding: 14px 16px; background: var(--camp); border-radius: 8px; }
+dt { color: var(--suau); font-size: 15px; }
+dd { margin: 0; font-weight: 600; }
+.com { list-style: decimal; padding-left: 20px; }
+.webs li { padding: 8px 0; }
+.webs a { font-weight: 600; }
+.webs span { display: block; }
+#dosis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; background: var(--camp); border-radius: 8px; padding: 16px; }
+#dosis li { display: grid; gap: 4px; align-content: start; }
+#dosis .metres { font-size: 24px; }
+.menu li { padding: 10px 0; border-top: 1px solid var(--ratlla); }
+.menu span { display: block; max-width: 72ch; }
+#aliments { max-width: 440px; }
+#aliments li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--ratlla); }
+
 .enllacos { display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 600; }
 .enllacos a { padding: 8px 0; }
 
@@ -105,4 +126,3 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .llista label { display: flex; gap: 12px; align-items: center; padding: 9px 0; font-weight: 400; cursor: pointer; }
 .punts { list-style: disc; padding-left: 20px; }
 .dos { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
-@media (max-width: 480px) { #rutes article { grid-template-columns: minmax(0, 1fr); } }

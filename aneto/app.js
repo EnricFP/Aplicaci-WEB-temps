@@ -59,41 +59,30 @@ const FASES = {
 };
 const LLIURE = { gim: '{30} min suaus: bici, natació o mobilitat.', correr: '{30} min molt suaus, o caminar.' };
 
-// Rutes: metres i dades de ressenyes públiques (fonts al README).
-const RUTES = {
-  colis: { nom: 'Cambra d’Ase, itineraris balisats', m: 300, on: 'Estació de Cambre d’Aze (Eina / Sant Pere dels Forcats)', nivell: 'Iniciació', text: 'El Riu (290 m, 3,8 km) i Les Colis (300 m, 3 km). Ideal per provar material. Es pot repetir per sumar metres.' },
-  dyna: { nom: 'Font-Romeu, Dynatour', m: 430, on: 'Estació de Font-Romeu', nivell: 'Iniciació', text: '7,9 km i unes 2 hores de pujada, balisat. És el pla B quan el butlletí d’allaus és dolent. Confirmeu forfet i horaris.' },
-  campcardos: { nom: 'Vall de Campcardós', m: 600, on: 'Portè / Porta', nivell: 'Fàcil', text: 'Entre 570 i 650 m, 5–6 hores amb calma. Vall llarga i de poc pendent, però amb vessants carregats a sobre: compte després de nevar.' },
-  comador: { nom: 'Coma d’Or des del coll de Pimorent', m: 900, on: 'Coll de Pimorent (1.920 m)', nivell: 'Mitjà', text: 'Sortida alta, útil quan falta neu a baix. Podeu girar abans del cim. La volta llarga amb els Besinelles passa dels 1.500 m.' },
-  puigmal: { nom: 'Puigmal per Err', m: 1050, on: 'Antiga estació del Puigmal, Err', nivell: 'Mitjà', text: 'Cim de 2.910 m, entre 1.000 i 1.050 m de pujada. La carena acostuma a estar ventada i gelada: ganivetes i grampons.' },
-  carlitpla: { nom: 'Pla del Carlit des del Pla dels Avellans', m: 1150, on: 'Pla dels Avellans', nivell: 'Exigent', text: '22 km. A l’hivern la carretera de les Bulloses és tancada, i això hi afegeix 8 km. La part alta arriba a 35–40°: només amb neu segura.' },
-  puigpedros: { nom: 'Puigpedrós per Campcardós', m: 1400, on: 'Portè / Porta', nivell: 'Exigent', text: 'Cim de 2.914 m pel canal central. S’acostuma a fer en dos dies, amb uns 1.400 m en total.' },
-};
-
 // m: metres del cap de setmana. «Assaig» vol dir amb la motxilla de l'Aneto.
 const S = (id, fase, ruta, m, titol, prova) => ({ id, fase, ruta, m, titol, prova });
 const BASE = [
   S('s1', 'adaptacio', 'colis', 300, 'Primera foqueja', 'Regleu fixacions i pells. Cerca amb DVA a l’aparcament, tothom.'),
   S('s2', 'adaptacio', 'dyna', 430, 'Ritme còmode', 'Pugeu a un ritme que us deixi parlar. Voltes maria en pendent suau.'),
   S('s3', 'adaptacio', 'campcardos', 600, 'Primera vall', 'Beure i menjar cada 45 min. Llegiu el butlletí junts abans de sortir.'),
-  S('s4', 'suau', 'dyna', 430, 'Sortida curta i DVA', 'Rescat complet amb cronòmetre: cercar, sondejar i palejar.'),
+  S('s4', 'suau', 'calma', 540, 'Sortida curta i DVA', 'Rescat complet amb cronòmetre: cercar, sondejar i palejar.'),
   S('s5', 'base', 'campcardos', 700, 'Allargar la vall', 'Voltes maria netes a banda i banda. Baixada en neu no trepitjada.'),
-  S('s6', 'base', 'comador', 800, 'Guanyar alçada', 'Ganivetes: poseu-les abans de necessitar-les.'),
-  S('s7', 'base', 'puigmal', 1050, 'Primer cim de mil metres', 'Apunteu quants metres per hora feu. L’objectiu són 300–350 m/h.'),
+  S('s6', 'base', 'comador', 830, 'Guanyar alçada', 'Fins al coll de 2.750 m, sense el tram rocós. Ganivetes: poseu-les abans de necessitar-les.'),
+  S('s7', 'base', 'puigmal', 950, 'Primer cim gran', 'Apunteu quants metres per hora feu. L’objectiu són 300–350 m/h.'),
   S('s8', 'suau', 'colis', 450, 'Sortida curta i grampons', 'Caminar amb grampons i autodetenció amb piolet, en pendent curt i segur.'),
-  S('s9', 'forca', 'puigmal', 1050, 'Puigmal, més fluid', 'Mateixa ruta que fa dues setmanes: compareu el temps i les sensacions.'),
+  S('s9', 'forca', 'puigmal', 950, 'Puigmal, més fluid', 'Mateixa ruta que fa dues setmanes: compareu el temps i les sensacions.'),
   S('s10', 'forca', 'carlitpla', 1150, 'Dia llarg al Carlit', 'Més de 20 km. Practiqueu orientació amb mapa i GPS.'),
-  S('s11', 'forca', 'comador', 1400, 'Dos dies seguits', 'Dissabte 900 m i diumenge 500 m a Campcardós. Aprendre a pujar cansats.'),
+  S('s11', 'forca', 'comador', 1330, 'Dos dies seguits', 'Dissabte 830 m i diumenge 500 m a Campcardós. Aprendre a pujar cansats.'),
   S('s12', 'suau', 'dyna', 430, 'Sortida curta i corda', 'Encordar-se, caminar encordats i nus de vuit. Millor amb un guia.'),
-  S('s13', 'especific', 'puigmal', 1700, 'Cap de setmana gran', 'Dissabte Puigmal i diumenge uns 650 m suaus. Tota la motxilla de l’Aneto.'),
+  S('s13', 'especific', 'puigmal', 1600, 'Cap de setmana gran', 'Dissabte Puigmal i diumenge uns 650 m suaus. Tota la motxilla de l’Aneto.'),
   S('s14', 'especific', 'puigpedros', 1400, 'Puigpedrós en dos dies', 'Dormir a la muntanya o a la vall i sortir a trenc d’alba.'),
   S('s15', 'suau', 'comador', 500, 'Mitja pujada i avall', 'Baixar bé en neu primavera. Reviseu pells, cantells i grampons.'),
   S('s16', 'especific', 'puigmal', 1400, 'Assaig general', 'Sortida de nit amb frontal. Repetiu l’últim tram fins a sumar 1.400 m en un dia.'),
-  S('s17', 'especific', 'comador', 1500, 'Últim cap de setmana fort', 'Dissabte 900 m i diumenge 600 m. Decidiu si aneu a l’Aneto sols o amb guia.'),
+  S('s17', 'especific', 'comador', 1430, 'Últim cap de setmana fort', 'Dissabte 830 m i diumenge 600 m. Decidiu si aneu a l’Aneto sols o amb guia.'),
   S('s18', 'afinar', 'comador', 600, 'Última sortida, sense cansar-se', 'Proveu el material definitiu. Mireu la previsió i les condicions de l’Aneto.'),
   S('s19', 'afinar', null, 1665, 'Aneto, 3.404 m', 'Dissabte a La Renclusa. Diumenge, cim i baixada amb esquís.'),
 ];
-const EXTRA1 = S('e1', 'forca', 'puigmal', 1050, 'Consolidar el miler', 'Ritme constant, amb parades de menys de 10 min.');
+const EXTRA1 = S('e1', 'forca', 'puigmal', 950, 'Consolidar el ritme', 'Ritme constant, amb parades de menys de 10 min.');
 const EXTRA2 = S('e2', 'especific', 'comador', 1200, 'Un dia més llarg', 'Repetiu el tram alt fins a sumar metres. Sortida de matinada.');
 
 const dataDe = (iso) => { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d); };
@@ -201,6 +190,10 @@ function perfil() {
 const curt = new Intl.DateTimeFormat('ca', { day: 'numeric', month: 'short' });
 const llarg = new Intl.DateTimeFormat('ca', { day: 'numeric', month: 'long' });
 const capSetmana = (iso) => { const d = dataDe(iso); return `${d.getDate()}–${llarg.format(sumaDies(d, 1))}`; };
+const coma = (n) => String(n).replace('.', ',');
+const hores = ([a, b]) => `${coma(a)}–${coma(b)}`;
+// 30–60 g d'hidrats i uns 0,5 l d'aigua per hora de moviment
+const racio = ([, h]) => `${Math.round(h * 3) * 10}–${Math.round(h * 6) * 10} g d’hidrats i ${coma(Math.round(h) / 2)} l d’aigua`;
 const minuts = (t) => t.replace(/\{(\d+)\}/g, (_, n) => Math.round(n * e.nivell / 5) * 5);
 
 function pintaCap() {
@@ -224,7 +217,8 @@ function pintaSetmana() {
   const r = RUTES[s.ruta]; const k = `${s.id}x`;
   $('sessions').innerHTML = sessio('f', 'Dimarts', 'Força', f.forca) + sessio('o', 'Dimecres, opcional', 'Rodar suau', LLIURE) + sessio('m', 'Dijous', 'Motor', f.motor)
     + `<li class="sortida"><input type="checkbox" id="c-${k}" data-k="${k}" ${e.fets[k] ? 'checked' : ''}><div><span class="dia">Cap de setmana, ${curt.format(sumaDies(dl, 5))}</span><label for="c-${k}">${s.titol}</label><p class="metres">+${milers(s.m)} m</p>
-      ${r ? `<p><strong>${r.nom}.</strong> ${r.on}.</p>` : ''}<p>${s.prova}</p>
+      ${r ? `<p><strong>${r.nom}.</strong> ${hores(r.h)} hores la ruta. Cotxe: ${r.cotxe.toLowerCase()}.</p>` : ''}<p>${s.prova}</p>
+      ${r ? `<p><button type="button" id="veure" data-ruta="${s.ruta}">Com és la ruta i tracks</button></p><p class="nota">Calculeu uns ${racio(r.h)}. <a href="#menjar">Què menjar</a></p>` : '<p class="nota"><a href="#menjar">Què menjar els dos dies</a></p>'}
       ${e.fets[k] && !cim ? `<div class="real"><label for="metres">Metres que has pujat</label><input id="metres" type="number" inputmode="numeric" min="0" max="6000" step="10" value="${Number(e.metres[s.id] ?? s.m)}"></div>` : ''}
       ${r ? '<p class="nota">Si el perill d’allaus és 3 o més, feu un itinerari balisat d’estació.</p>' : '<p><a href="#cim">Horari, material i criteris de mitja volta</a></p>'}</div></li>`;
 }
@@ -250,13 +244,38 @@ function pintaGrup() {
 const LLISTES = {
   apunt: ['He fet 1.200 m o més en un dia i l’endemà estava bé', 'He fet dos dies seguits de muntanya', 'Faig voltes maria segures en pendent de 30–35°', 'Baixo amb control en neu dura i en neu tova', 'Camino amb grampons i piolet i sé fer autodetenció', 'He practicat el rescat amb DVA aquest hivern', 'Hi ha qui sap portar una corda en glacera i en cresta'],
   gestions: ['Reservar La Renclusa per a tot el grup, com més aviat millor', 'Reservar un segon cap de setmana per si fa mal temps', 'Assegurança o llicència federativa que cobreixi el rescat', 'Preguntar si la pista de La Besurta és oberta (tanca a l’hivern)', 'Trucar al refugi la setmana abans: neu, glacera i línia', 'Contractar guia, si cal'],
-  'mat-jo': ['Esquís, botes, pells i ganivetes', 'DVA amb piles noves, pala i sonda', 'Grampons ajustats a la bota i piolet', 'Casc i arnès', 'Frontal amb bateria', 'Ulleres de sol i de torb, crema solar', 'Jaqueta, plomes i dos parells de guants', '2 litres d’aigua i menjar per a 10 hores', 'Llençol de sac i targeta de federat'],
-  'mat-grup': ['Cordes i material de rescat en glacera', 'Cintes i mosquetons per al pas de Mahoma', 'Farmaciola i manta tèrmica', 'GPS o mòbil amb mapa offline i bateria externa', 'Mapa i brúixola', 'Eines i recanvis: fixació, cola, brides, cinta'],
+  'mat-jo': ['Esquís, botes, pells i ganivetes', 'DVA amb piles noves, pala i sonda', 'Grampons ajustats a la bota i piolet', 'Casc i arnès', 'Frontal amb bateria', 'Ulleres de sol i de torb, crema solar', 'Jaqueta, plomes i dos parells de guants', '2–3 litres d’aigua i menjar per a 10 hores', 'Llençol de sac i targeta de federat'],
+  'mat-grup': ['Fogonet, gas i olla per fondre neu', 'Cordes i material de rescat en glacera', 'Cintes i mosquetons per al pas de Mahoma', 'Farmaciola i manta tèrmica', 'GPS o mòbil amb mapa offline i bateria externa', 'Mapa i brúixola', 'Eines i recanvis: fixació, cola, brides, cinta'],
 };
 for (const [id, items] of Object.entries(LLISTES)) {
   $(id).innerHTML = items.map((t, i) => `<li><label><input type="checkbox" id="${id}-${i}" data-check="${id}-${i}" ${e.checks[`${id}-${i}`] ? 'checked' : ''}><span>${t}</span></label></li>`).join('');
 }
-$('rutes').innerHTML = Object.values(RUTES).map((r) => `<article><p class="metres">${milers(r.m)} m</p><div><h3 style="margin:0">${r.nom}</h3><p class="nota">${r.nivell}. ${r.on}</p><p>${r.text}</p></div></article>`).join('');
+const llistaWebs = (webs) => `<ul class="webs">${webs.map(([n, u, q]) => `<li><a href="${u}">${n}</a><span class="nota">${q}</span></li>`).join('')}</ul>`;
+const alPla = new Set(BASE.map((s) => s.ruta));
+$('rutes').innerHTML = Object.entries(RUTES).map(([id, r]) => `<details id="ruta-${id}"><summary><span class="metres">${milers(r.m)} m</span><span><strong>${r.nom}</strong><br><span class="nota">${r.nivell} · ${hores(r.h)} h · cotxe: ${r.cotxe.toLowerCase()}${alPla.has(id) ? '' : ' · alternativa'}</span></span></summary>
+  <dl><div><dt>Pujada</dt><dd>${milers(r.m)} m</dd></div><div><dt>Durada total</dt><dd>${hores(r.h)} h${r.calculat ? ' (càlcul nostre)' : ''}</dd></div>${r.km ? `<div><dt>Distància</dt><dd>${r.km}</dd></div>` : ''}<div><dt>Dificultat</dt><dd>${r.esqui}</dd></div></dl>
+  <h4>Com és</h4><ol class="com">${r.com.map((c) => `<li>${c}</li>`).join('')}</ol>
+  <h4>Arribar-hi amb cotxe: ${r.cotxe.toLowerCase()}</h4><p>${r.arribar}</p>
+  <h4>Compte amb</h4><p>${r.perill}</p>
+  <h4>Tracks i ressenyes</h4>${llistaWebs(r.webs)}</details>`).join('');
+$('webs-aneto').innerHTML = llistaWebs(WEBS_ANETO);
+
+// Grams per quilo i dia: hidrats [mín., màx.] segons el dia
+const DIES = [['Descans', 3, 5, 'Dilluns i divendres al migdia'], ['Entrenament', 5, 7, 'Dimarts, dimecres i dijous'], ['Vigília i sortida', 6, 8, 'Divendres al vespre, dissabte i diumenge']];
+function pintaMenjar() {
+  const kg = Number(e.pes) || 70;
+  $('pes').value = kg;
+  $('dosis').innerHTML = DIES.map(([n, a, b, q]) => `<li><strong>${n}</strong><span class="metres">${a * kg}–${b * kg} g</span><span class="nota">d’hidrats al dia. ${q}</span></li>`).join('')
+    + `<li><strong>Cada dia</strong><span class="metres">${Math.round(1.4 * kg)}–${Math.round(1.8 * kg)} g</span><span class="nota">de proteïna, repartida en 4 àpats de 20–30 g</span></li>`;
+}
+$('pes').onchange = (ev) => {
+  const kg = Math.round(Number(ev.target.value));
+  if (kg >= 35 && kg <= 160) { e.pes = kg; desa(); } else diu('Escriu un pes entre 35 i 160 kg.');
+  pintaMenjar();
+};
+const pintaRacio = () => { const h = Math.min(14, Math.max(1, Number($('hores').value) || 6)); $('racio').textContent = racio([h, h]); };
+$('hores').oninput = pintaRacio;
+pintaMenjar(); pintaRacio();
 
 function pinta() { pintaCap(); pintaSetmana(); pintaPla(); pintaGrup(); perfil(); }
 
@@ -321,7 +340,7 @@ async function temps() {
 
 /* ---------- Esdeveniments ---------- */
 
-const VISTES = ['setmana', 'pla', 'sortides', 'grup', 'cim'];
+const VISTES = ['setmana', 'pla', 'sortides', 'menjar', 'grup', 'cim'];
 function ruta(primera) {
   if (location.hash.startsWith('#p=')) {
     afegeix(location.hash);
@@ -349,6 +368,12 @@ $('sessions').addEventListener('change', (ev) => {
 });
 // La tria d'una setmana queda fixada i passa a ser la de defecte de les següents
 $('sessions').addEventListener('click', (ev) => {
+  const r = ev.target.dataset.ruta;
+  if (r) {
+    location.hash = 'sortides';
+    setTimeout(() => { const d = $(`ruta-${r}`); d.open = true; d.scrollIntoView(); d.firstElementChild.focus({ preventScroll: true }); }, 60);
+    return;
+  }
   const b = ev.target.closest('[data-m]'); if (!b) return;
   e.mode[pla[vista].id + b.dataset.t] = e.mode[b.dataset.t] = b.dataset.m;
   desa(); pintaSetmana(); $(b.id).focus();
