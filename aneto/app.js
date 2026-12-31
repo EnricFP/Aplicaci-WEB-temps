@@ -257,8 +257,9 @@ $('rutes').innerHTML = Object.entries(RUTES).map(([id, r]) => `<details id="ruta
   <h4>Com és</h4><ol class="com">${r.com.map((c) => `<li>${c}</li>`).join('')}</ol>
   <h4>Arribar-hi amb cotxe: ${r.cotxe.toLowerCase()}</h4><p>${r.arribar}</p>
   <h4>Compte amb</h4><p>${r.perill}</p>
-  <h4>Tracks i ressenyes</h4>${llistaWebs(r.webs)}</details>`).join('');
+  <h4>Tracks i ressenyes</h4>${llistaWebs(r.webs)}<div class="gpx" data-gpx="${id}"></div></details>`).join('');
 $('webs-aneto').innerHTML = llistaWebs(WEBS_ANETO);
+for (const c of document.querySelectorAll('[data-gpx]')) muntaGpx(c, c.dataset.gpx, RUTES[c.dataset.gpx]?.m ?? 1665);
 
 // Grams per quilo i dia: hidrats [mín., màx.] segons el dia
 const DIES = [['Descans', 3, 5, 'Dilluns i divendres al migdia'], ['Entrenament', 5, 7, 'Dimarts, dimecres i dijous'], ['Vigília i sortida', 6, 8, 'Divendres al vespre, dissabte i diumenge']];

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aneto amb esquís</title>
-  <meta name="claude:search" content="Pla d'entrenament en català perquè un grup pugi i baixi l'Aneto amb esquís de muntanya al maig. Cada persona marca les sessions de gimnàs o de córrer i les sortides del cap de setmana, i veu el grup avançar pel perfil de la muntanya. Inclou fitxes de rutes de la Cerdanya amb tracks, alimentació, material i criteris de seguretat. Ski touring training planner.">
+  <meta name="claude:search" content="Pla d'entrenament en català perquè un grup pugi i baixi l'Aneto amb esquís de muntanya al maig. Cada persona marca les sessions de gimnàs o de córrer i les sortides del cap de setmana, i veu el grup avançar pel perfil de la muntanya. Inclou fitxes de rutes de la Cerdanya amb tracks, un lector de fitxers GPX, alimentació, material i criteris de seguretat. Ski touring training planner.">
   <meta name="description" content="Pla d'entrenament del grup per fer l'Aneto amb esquís de muntanya al maig.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231746a2'/><path d='M3 26 13 13l4 4 6-10 6 19z' fill='white'/></svg>">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
@@ -68,7 +68,7 @@
 
     <section id="v-sortides" hidden>
       <h2>Sortides a la Cerdanya</h2>
-      <p>Toca una ruta per veure com és, com s'hi arriba i els tracks. Les dades són aproximades: abans d'anar-hi, llegiu la ressenya original i baixeu-vos el track. A Wikiloc cal un compte per descarregar-lo.</p>
+      <p>Toca una ruta per veure com és, com s'hi arriba i els tracks. Les dades són aproximades: abans d'anar-hi, llegiu la ressenya original i baixeu-vos el track. A Wikiloc cal un compte per descarregar-lo; després el pots obrir aquí, dins la fitxa.</p>
       <p class="avis"><strong>El pla no decideix, decideix el butlletí.</strong> Amb perill 3 o més, quedeu-vos als itineraris balisats d'estació o canvieu de dia. DVA, pala i sonda a cada sortida fora d'estació, i sapigueu-los fer servir.</p>
       <p class="enllacos">
         <a href="https://meteofrance.com/meteo-montagne">Allaus França (Météo-France)</a>
@@ -159,6 +159,7 @@
 
       <h3>Tracks i ressenyes</h3>
       <div id="webs-aneto"></div>
+      <div class="gpx" data-gpx="aneto"></div>
 
       <h3>Esteu a punt?</h3>
       <p>Si no podeu marcar tots aquests punts, aneu-hi amb guia o ajorneu-ho. Contractar un guia d'alta muntanya és l'opció més prudent si ningú del grup té experiència en glacera.</p>
@@ -192,6 +193,7 @@
   </main>
   <footer>Pla orientatiu, no substitueix un metge, un entrenador ni un guia. Temps: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</footer>
   <script src="rutes.js"></script>
+  <script src="gpx.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
