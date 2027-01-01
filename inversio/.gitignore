@@ -1,0 +1,7 @@
+config.json
+estat.json
+estat.json.tmp
+registre.csv
+.venv/
+__pycache__/
+sortida.log

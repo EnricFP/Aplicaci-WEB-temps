@@ -1,0 +1,11 @@
+{
+  "host": "127.0.0.1",
+  "port": 4002,
+  "cada": "mes",
+  "import": 200,
+  "simbol": "VWCE",
+  "borsa_principal": "IBIS2",
+  "divisa": "EUR",
+  "marge_limit_pct": 0.5,
+  "espera_segons": 120
+}

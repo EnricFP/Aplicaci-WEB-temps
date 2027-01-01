@@ -29,3 +29,8 @@ Si cambias las favoritas, repite el paso 2 y actualiza el secreto `FAVORITAS`.
 
 GitHub desactiva las tareas programadas de los repositorios públicos tras 60 días sin
 actividad. Se reactivan en *Actions → Avisos de lluvia → Enable workflow*.
+
+## Otros
+
+[`inversio/`](inversio/README.md) es un programa independiente de la app del tiempo:
+aportaciones periódicas a Interactive Brokers, solo en cuentas de simulación.
